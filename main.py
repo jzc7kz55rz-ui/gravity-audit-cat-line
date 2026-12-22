@@ -1,25 +1,36 @@
-import os
+"""Deliver the cat's official statement about the vase.
 
-ENTRY = "I didn't knock it over; I conducted a surprise gravity audit, and frankly, your vase failed with a level of drama I found unprofessional."
-MAX_CHARS = 280  # the gate accepts 1..280 characters
+The cat accepts no responsibility; gravity has been notified.
+"""
+
+import pathlib as _pathlib
+
+# Testimony from the only witness, who is also the suspect.
+STATEMENT = (
+    "I didn't knock it over; I conducted a surprise gravity audit, and "
+    "frankly, your vase failed with a level of drama I found unprofessional."
+)
+CAP = 280
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+def sworn_statement() -> str:
+    """Verify the statement fits before it goes on record."""
+    words = STATEMENT.strip()
+    if not words or len(words) > CAP:
+        raise ValueError("statement rejected by the gate")
+    return words
 
 
-def main():
-    out_dir = "/output"
+def file_report() -> None:
+    """File the cat's report in the output directory."""
+    folder = _pathlib.Path("/output")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        folder.mkdir(parents=True, exist_ok=True)
+        report = folder / "entry.txt"
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        report = _pathlib.Path("entry.txt")
+    report.write_text(sworn_statement(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    file_report()
