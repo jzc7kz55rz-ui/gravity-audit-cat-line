@@ -5,7 +5,7 @@ The cat accepts no responsibility; gravity has been notified.
 
 import pathlib as _pathlib
 
-# Testimony from the only witness, who is also the suspect.
+# Testimony from the only witness, who is also, technically, the suspect.
 STATEMENT = (
     "I didn't knock it over; I conducted a surprise gravity audit, and "
     "frankly, your vase failed with a level of drama I found unprofessional."
